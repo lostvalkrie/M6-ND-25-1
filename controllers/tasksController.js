@@ -3,7 +3,7 @@ const tasks = require("../models/tasks");
 
 module.exports.createTask = (req, res) => {
   const { body } = req;
-  tasks.push({ ...body, id: uuid, isDone: false });
+  tasks.push({ ...body, id: uuid(), isDone: false });
 
   res.status(201).send(tasks[tasks.length - 1]);
 };
