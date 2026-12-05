@@ -37,7 +37,7 @@ module.exports.updateTaskById = (req, res) => {
   res.status(200).send(tasks[foundTaskIndex]);
 };
 
-module.exports.deleteUserById = (req, res) => {
+module.exports.deleteTaskById = (req, res) => {
   const { id } = req.params;
 
   const foundTaskIndex = tasks.findIndex((t) => t.id === id);
