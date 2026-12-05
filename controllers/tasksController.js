@@ -8,7 +8,7 @@ module.exports.createTask = (req, res) => {
   res.status(201).send(tasks[tasks.length - 1]);
 };
 
-module.exports.getUsers = (req, res) => {
+module.exports.getTasks = (req, res) => {
   res.status(200).send(tasks);
 };
 
