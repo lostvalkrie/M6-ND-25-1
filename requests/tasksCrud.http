@@ -3,7 +3,7 @@ Content-Type: application/json
 
 {
     "body": "Learn express",
-    "deadline": "01-12-2026",
+    "deadline": "01-12-2026"
 }
 
 ###
@@ -12,33 +12,33 @@ GET http://localhost:5000/tasks HTTP/1.1
 
 ###
 
-# 200 {user}
+# 200 {task}
 GET http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
 
 ###
 
-# 404 User Not Found 
+# 404 Task Not Found 
 GET http://localhost:5000/tasks/24a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
 
 ###
 
-# {updatedUser} 200
+# {updatedTask} 200
 PATCH http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
 Content-Type: application/json
 
 {
     "body": "Do updated homework",
-    "isDone": true,
+    "isDone": true
 }
 
 ###
 
-# User Not Found 404
+# Task Not Found 404
 PATCH http://localhost:5000/tasks/74a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
 Content-Type: application/json
 
 {
-    "isDone": true,
+    "isDone": true
 }
 
 ###
