@@ -1,52 +1,66 @@
-POST http://localhost:5000/tasks HTTP/1.1
+### Get all tasks (200)
+GET http://localhost:5000/tasks
+
+### Create task - valid (201)
+POST http://localhost:5000/tasks
 Content-Type: application/json
 
 {
-    "body": "Learn express",
-    "deadline": "01-12-2026"
+  "body": "Finish Express middleware homework",
+  "deadline": "12-12-2026"
 }
 
-###
-
-GET http://localhost:5000/tasks HTTP/1.1
-
-###
-
-# 200 {task}
-GET http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
-
-###
-
-# 404 Task Not Found 
-GET http://localhost:5000/tasks/24a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
-
-###
-
-# {updatedTask} 200
-PATCH http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
+### Create task - validation error: body too short (422)
+POST http://localhost:5000/tasks
 Content-Type: application/json
 
 {
-    "body": "Do updated homework",
-    "isDone": true
+  "body": "Short",
+  "deadline": "12-12-2026"
 }
 
-###
-
-# Task Not Found 404
-PATCH http://localhost:5000/tasks/74a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
+### Create task - validation error: invalid deadline format (422)
+POST http://localhost:5000/tasks
 Content-Type: application/json
 
 {
-    "isDone": true
+  "body": "Valid task body text",
+  "deadline": "2026-12-12"
 }
 
-###
+### Get task by id - valid (200)
+GET http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65
 
-# 204
-DELETE http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
+### Get task by id - not found via http-errors (404)
+GET http://localhost:5000/tasks/non-existent-id
 
-###
+### Update task by id - valid (200)
+PATCH http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65
+Content-Type: application/json
 
-# 404
-DELETE http://localhost:5000/tasks/84a38120-a623-4cb1-a596-9aec98438b65 HTTP/1.1
+{
+  "body": "Updated task body",
+  "isDone": true
+}
+
+### Update task by id - validation error: invalid isDone type (422)
+PATCH http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65
+Content-Type: application/json
+
+{
+  "isDone": "not-a-boolean"
+}
+
+### Update task by id - not found (404)
+PATCH http://localhost:5000/tasks/non-existent-id
+Content-Type: application/json
+
+{
+  "isDone": true
+}
+
+### Delete task by id - valid (204)
+DELETE http://localhost:5000/tasks/14a38120-a623-4cb1-a596-9aec98438b65
+
+### Delete task by id - not found (404)
+DELETE http://localhost:5000/tasks/non-existent-id
